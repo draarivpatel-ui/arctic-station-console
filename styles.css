@@ -122,7 +122,8 @@ body {
 }
 
 .shell-header {
-  background: linear-gradient(135deg, var(--navy), var(--navy-raised));
+  background-color: var(--navy);
+  background-image: linear-gradient(135deg, var(--navy), var(--navy-raised));
   color: #f7fcfd;
   padding: clamp(1.25rem, 3vw, 2.35rem) clamp(1rem, 4vw, 3.5rem) 1.25rem;
 }
@@ -233,8 +234,48 @@ h4 {
 
 .day-slider input[type="range"] {
   width: 100%;
+  min-height: 2rem;
   accent-color: var(--cyan-strong);
   cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  --range-fill: 0%;
+}
+
+.day-slider input[type="range"]::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border: 1px solid var(--cyan-strong);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cyan-strong) 0 var(--range-fill), #f8fcfd var(--range-fill) 100%);
+}
+
+.day-slider input[type="range"]::-webkit-slider-thumb {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: -0.275rem;
+  border: 2px solid #f8fcfd;
+  border-radius: 50%;
+  background: var(--cyan-strong);
+  box-shadow: 0 0 0 1px var(--cyan-strong);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.day-slider input[type="range"]::-moz-range-track {
+  height: 0.5rem;
+  border: 1px solid var(--cyan-strong);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cyan-strong) 0 var(--range-fill), #f8fcfd var(--range-fill) 100%);
+}
+
+.day-slider input[type="range"]::-moz-range-thumb {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid #f8fcfd;
+  border-radius: 50%;
+  background: var(--cyan-strong);
+  box-shadow: 0 0 0 1px var(--cyan-strong);
 }
 
 .day-slider-output {
@@ -510,6 +551,15 @@ main {
   font-family: var(--data-font);
   font-size: 11px;
   font-weight: 700;
+}
+
+.gauge-value,
+.gauge-unit,
+.energy-day text {
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
 
 .power-gauge figcaption {
@@ -1109,6 +1159,160 @@ main {
 
   .control-cluster output {
     min-width: 3.9rem;
+  }
+}
+
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 10mm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    transition: none !important;
+  }
+
+  html,
+  body {
+    background: #fff;
+  }
+
+  .skip-link,
+  .site-nav,
+  .expedition-strip,
+  .shell-footer,
+  .text-link,
+  #run-self-test,
+  .expedition-note,
+  .day-pager {
+    display: none !important;
+  }
+
+  .shell-header {
+    background: #fff;
+    color: var(--ink);
+    padding: 0 0 3mm;
+    border-bottom: 1.5pt solid var(--ink);
+  }
+
+  h1 {
+    max-width: none;
+    font-size: 22pt;
+    line-height: 1;
+  }
+
+  h2 {
+    font-size: 17pt;
+  }
+
+  h3 {
+    font-size: 9pt;
+  }
+
+  main {
+    width: 100%;
+    padding: 0;
+  }
+
+  .page-title-row,
+  .section-heading-row {
+    margin-bottom: 3mm;
+  }
+
+  .overview-grid {
+    display: block;
+  }
+
+  .instrument-grid {
+    display: grid;
+    grid-template-columns: minmax(48mm, 0.42fr) minmax(0, 0.58fr);
+    gap: 3mm;
+    margin-top: 3mm;
+  }
+
+  .status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2mm;
+  }
+
+  .status-card,
+  .panel,
+  .verification-panel,
+  .power-gauge {
+    border-color: #8a9aa2;
+    border-radius: 0;
+    padding: 2.2mm;
+    break-inside: avoid;
+  }
+
+  .status-card h3 {
+    margin-bottom: 1mm;
+    font-size: 8pt;
+  }
+
+  .status-value {
+    margin-bottom: 1mm;
+  }
+
+  .status-value span {
+    font-size: 20pt;
+  }
+
+  .status-detail,
+  .sensor-list li,
+  .sensor-list strong {
+    font-size: 7pt;
+  }
+
+  .sensor-list {
+    gap: 0.8mm;
+    padding-top: 1.5mm;
+  }
+
+  .power-gauge svg {
+    max-height: 34mm;
+  }
+
+  .power-gauge figcaption {
+    padding-top: 1.5mm;
+    font-size: 8pt;
+  }
+
+  .energy-chart {
+    max-height: 39mm;
+  }
+
+  .chart-legend,
+  .power-gauge figcaption span {
+    font-size: 7pt;
+  }
+
+  .verification-panel {
+    margin-top: 3mm;
+  }
+
+  .verification-summary {
+    padding: 1.5mm 2mm;
+    font-size: 7.5pt;
+  }
+
+  .verification-list {
+    gap: 0.8mm 3mm;
+    margin-top: 2mm;
+  }
+
+  .verification-list li {
+    padding-top: 0.8mm;
+    font-size: 6.7pt;
+  }
+
+  .verification-list strong {
+    font-size: 6.5pt;
   }
 }
 

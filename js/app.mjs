@@ -59,6 +59,8 @@ function updateDayUi() {
     input.value = String(state.selectedDayIndex);
     input.setAttribute('aria-valuenow', String(state.selectedDayIndex));
     input.setAttribute('aria-valuetext', formatDateLong(date));
+    const max = Number(input.max) || 1;
+    input.style.setProperty('--range-fill', `${(state.selectedDayIndex / max) * 100}%`);
   }
   if (output) output.textContent = formatDateLong(date);
   document.querySelectorAll('.day-tick').forEach((tick, index) => {

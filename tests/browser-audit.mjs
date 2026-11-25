@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const chromePath = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const chromeProfile = '/private/tmp/l836-chrome';
+const chromeProfile = '/private/tmp/l875-arctic-station-console-chrome';
 const docsDir = path.join(root, 'docs');
 const mime = {
   '.html': 'text/html; charset=utf-8',
