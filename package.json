@@ -1,0 +1,13 @@
+{
+  "name": "arctic-station-console",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Arctic field station resilience console for The Arcticathon.",
+  "scripts": {
+    "test": "nice -n 19 node --test --test-concurrency=1",
+    "audit": "nice -n 19 node tests/browser-audit.mjs"
+  },
+  "devDependencies": {},
+  "dependencies": {}
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Aurora Icefield Relay</title>
+  <meta name="description" content="A deterministic Arctic field station resilience console with power, weather, supplies and expedition logs.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2a3a'/%3E%3Cpath d='M8 45h48L43 25l-9 12-8-17z' fill='%23dff4f7'/%3E%3Ccircle cx='45' cy='17' r='7' fill='%235bb8c9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <main class="startup-loading">
+      <h1>Aurora Icefield Relay</h1>
+      <p>Loading bundled station telemetry.</p>
+    </main>
+  </div>
+  <noscript>
+    <p class="noscript-warning">This console needs JavaScript because it fetches the bundled first-party JSON endpoint and renders the linked station pages.</p>
+  </noscript>
+  <script type="module" src="js/app.mjs"></script>
+</body>
+</html>

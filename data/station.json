@@ -1,0 +1,310 @@
+{
+  "meta": {
+    "stationName": "Aurora Icefield Relay",
+    "location": "Nordaustlandet, Svalbard",
+    "coordinates": "80.4 N, 22.8 E",
+    "crewCount": 5,
+    "datasetLabel": "Synthetic demonstration telemetry",
+    "datasetNote": "Seven fixed expedition days modeled in the style of a Svalbard or Alert winter station. This is not a live sensor feed.",
+    "timezone": "UTC+1",
+    "firstDate": "2027-01-24",
+    "lastDate": "2027-01-30",
+    "batteryCapacityKwh": 48,
+    "criticalLoadKw": 2.4,
+    "dieselEnergyKwhPerLitre": 9.6,
+    "generatorEfficiency": 0.34,
+    "units": {
+      "temperature": "deg C",
+      "windSpeed": "km/h",
+      "distance": "km",
+      "energy": "kWh",
+      "power": "kW",
+      "fuel": "litres",
+      "time": "hours"
+    }
+  },
+  "supplies": [
+    {
+      "id": "food-rations",
+      "item": "Expedition food rations",
+      "category": "Food",
+      "unit": "person-days",
+      "onHand": 58,
+      "dailyUse": 5,
+      "reorderStep": 10,
+      "criticalDays": 8,
+      "watchDays": 14,
+      "note": "Five crew members at full cold-weather rations."
+    },
+    {
+      "id": "generator-diesel",
+      "item": "Generator diesel",
+      "category": "Energy",
+      "unit": "litres",
+      "onHand": 118,
+      "dailyUse": 8.8,
+      "reorderStep": 40,
+      "criticalDays": 7,
+      "watchDays": 12,
+      "note": "Backup power and trace heating reserve at the start of the week."
+    },
+    {
+      "id": "potable-water",
+      "item": "Potable water",
+      "category": "Life support",
+      "unit": "litres",
+      "onHand": 96,
+      "dailyUse": 14,
+      "reorderStep": 30,
+      "criticalDays": 7,
+      "watchDays": 9,
+      "note": "Stored water before snow-melt credit is counted."
+    },
+    {
+      "id": "stove-gas",
+      "item": "Stove gas",
+      "category": "Life support",
+      "unit": "kg",
+      "onHand": 18,
+      "dailyUse": 0.8,
+      "reorderStep": 6,
+      "criticalDays": 8,
+      "watchDays": 14,
+      "note": "Cooking and snow-melt burner fuel."
+    },
+    {
+      "id": "medical-modules",
+      "item": "Medical modules",
+      "category": "Safety",
+      "unit": "kits",
+      "onHand": 24,
+      "dailyUse": 0.7,
+      "reorderStep": 6,
+      "criticalDays": 10,
+      "watchDays": 18,
+      "note": "Cold injury, wound care and rewarming consumables."
+    },
+    {
+      "id": "radio-batteries",
+      "item": "Radio batteries",
+      "category": "Comms",
+      "unit": "cells",
+      "onHand": 32,
+      "dailyUse": 1.4,
+      "reorderStep": 12,
+      "criticalDays": 8,
+      "watchDays": 14,
+      "note": "Field radio and beacon cells rotated through the charging rack."
+    },
+    {
+      "id": "science-reagents",
+      "item": "Ice-core reagents",
+      "category": "Science",
+      "unit": "assays",
+      "onHand": 42,
+      "dailyUse": 3,
+      "reorderStep": 12,
+      "criticalDays": 7,
+      "watchDays": 12,
+      "note": "Preservative and calibration consumables for the ice-core bench."
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-01-24",
+      "daylightHours": 0,
+      "temperatureC": -24.5,
+      "windSpeedKph": 32,
+      "windChillC": -38.8,
+      "snowfallCm": 2.1,
+      "visibilityKm": 3.8,
+      "dieselReserveLitres": 109.4,
+      "dieselBurnLitres": 8.6,
+      "windGenerationKwh": 36,
+      "consumptionKwh": 34.5,
+      "batterySocPct": 83,
+      "microgridReserveHours": 165.4,
+      "log": {
+        "title": "Whiteout checkout",
+        "summary": "The crew opened the week with a full microgrid checkout while blowing snow reduced the flag line to a dim rope trace.",
+        "work": [
+          "Calibrated the wind mast against the sheltered reference sensor.",
+          "Moved two fuel drums into the insulated vestibule for even feeding.",
+          "Checked the satellite messenger before the afternoon whiteout window."
+        ],
+        "powerNote": "Wind covered the base load and the battery ended the day with a small margin gain.",
+        "supplyNote": "Water use ran high because the melt loop was still being purged.",
+        "risk": "Moderate",
+        "nextPlan": "Inspect the north guy line after gusts fall below 30 km/h."
+      }
+    },
+    {
+      "date": "2027-01-25",
+      "daylightHours": 0,
+      "temperatureC": -27,
+      "windSpeedKph": 41,
+      "windChillC": -43.7,
+      "snowfallCm": 4.8,
+      "visibilityKm": 1.4,
+      "dieselReserveLitres": 99,
+      "dieselBurnLitres": 10.4,
+      "windGenerationKwh": 48,
+      "consumptionKwh": 37.2,
+      "batterySocPct": 100,
+      "microgridReserveHours": 154.6,
+      "log": {
+        "title": "Gust front battery gain",
+        "summary": "A hard gust front kept the turbine productive while the crew stayed inside the marked shelter route.",
+        "work": [
+          "Logged turbine vibration at five minute intervals during the strongest gust band.",
+          "Rearranged food crates so the oldest rations sit closest to the galley hatch.",
+          "Tested the backup radio batteries under a cold soak."
+        ],
+        "powerNote": "Wind generation filled the battery despite heater demand.",
+        "supplyNote": "Diesel burn rose because the vestibule heat tape ran through the night.",
+        "risk": "High",
+        "nextPlan": "Use the calmer morning window for the ice-core bench setup."
+      }
+    },
+    {
+      "date": "2027-01-26",
+      "daylightHours": 0.2,
+      "temperatureC": -22.5,
+      "windSpeedKph": 28,
+      "windChillC": -35.4,
+      "snowfallCm": 1.2,
+      "visibilityKm": 6.2,
+      "dieselReserveLitres": 91.2,
+      "dieselBurnLitres": 7.8,
+      "windGenerationKwh": 31,
+      "consumptionKwh": 32.8,
+      "batterySocPct": 96,
+      "microgridReserveHours": 143.2,
+      "log": {
+        "title": "First twilight service",
+        "summary": "A short twilight band let two crew members inspect the mast hardware without relying only on helmet lamps.",
+        "work": [
+          "Torque-checked the mast collar and photographed the ice buildup pattern.",
+          "Cleared drifted snow away from the emergency exit ramp.",
+          "Started the first reagent batch for the ice-core profile."
+        ],
+        "powerNote": "The battery dipped slightly as workshop tools ran through the service window.",
+        "supplyNote": "Science reagents entered their planned three-assay daily cadence.",
+        "risk": "Moderate",
+        "nextPlan": "Prepare for a colder night and keep the generator warm-start ready."
+      }
+    },
+    {
+      "date": "2027-01-27",
+      "daylightHours": 0.5,
+      "temperatureC": -29.5,
+      "windSpeedKph": 48,
+      "windChillC": -48.1,
+      "snowfallCm": 6.4,
+      "visibilityKm": 0.7,
+      "dieselReserveLitres": 78.6,
+      "dieselBurnLitres": 12.6,
+      "windGenerationKwh": 58,
+      "consumptionKwh": 40.6,
+      "batterySocPct": 100,
+      "microgridReserveHours": 126.9,
+      "log": {
+        "title": "Severe chill hold",
+        "summary": "The strongest wind chill of the week forced an indoor hold while the turbine produced the best energy surplus of the expedition.",
+        "work": [
+          "Suspended outside science work and moved the drill team to equipment maintenance.",
+          "Replaced a frayed pull cord on the generator before it could fail in service.",
+          "Counted medical consumables after a cold-weather first aid refresher."
+        ],
+        "powerNote": "High wind filled the battery while diesel use climbed through heat and trace loads.",
+        "supplyNote": "Diesel moved into the watch band even though electrical storage stayed full.",
+        "risk": "Severe",
+        "nextPlan": "Keep all exterior movement paired and reassess at the next synoptic hour."
+      }
+    },
+    {
+      "date": "2027-01-28",
+      "daylightHours": 0.8,
+      "temperatureC": -31,
+      "windSpeedKph": 36,
+      "windChillC": -48.1,
+      "snowfallCm": 3,
+      "visibilityKm": 2.2,
+      "dieselReserveLitres": 69.2,
+      "dieselBurnLitres": 9.4,
+      "windGenerationKwh": 44,
+      "consumptionKwh": 38.9,
+      "batterySocPct": 100,
+      "microgridReserveHours": 114.1,
+      "log": {
+        "title": "Cold-soaked core run",
+        "summary": "The coldest morning of the week still allowed a controlled two-person core run inside the shelter trench.",
+        "work": [
+          "Recovered a clean one metre core section and logged the density pairs.",
+          "Kept the exterior rotation under eighteen minutes with a warm-up observer.",
+          "Rebalanced freezer load so the science cabinet stopped cycling against the cabin heat."
+        ],
+        "powerNote": "Wind covered the load and the battery stayed at full charge.",
+        "supplyNote": "Reagent use stayed on plan while diesel reserve continued to tighten.",
+        "risk": "Severe",
+        "nextPlan": "Prioritize a fuel transfer plan before reserve hours fall under one hundred."
+      }
+    },
+    {
+      "date": "2027-01-29",
+      "daylightHours": 1.1,
+      "temperatureC": -26.5,
+      "windSpeedKph": 24,
+      "windChillC": -39.7,
+      "snowfallCm": 0.6,
+      "visibilityKm": 8.5,
+      "dieselReserveLitres": 62.4,
+      "dieselBurnLitres": 6.8,
+      "windGenerationKwh": 28,
+      "consumptionKwh": 31.4,
+      "batterySocPct": 93,
+      "microgridReserveHours": 103.5,
+      "log": {
+        "title": "Clear-window repairs",
+        "summary": "The clearest visibility of the week opened a repair window for the drifted antenna lead and the science trench hatch.",
+        "work": [
+          "Re-seated the antenna lead and sealed the entry boot against blowing snow.",
+          "Measured snow density beside the trench wall for the stability log.",
+          "Updated the ration board after lunch and confirmed no food waste."
+        ],
+        "powerNote": "Lower wind production drew the battery down even with reduced diesel burn.",
+        "supplyNote": "Water consumption improved after the melt loop insulation repair.",
+        "risk": "Moderate",
+        "nextPlan": "Use the final calm day for a full inventory and evacuation cache check."
+      }
+    },
+    {
+      "date": "2027-01-30",
+      "daylightHours": 1.5,
+      "temperatureC": -23,
+      "windSpeedKph": 22,
+      "windChillC": -34.8,
+      "snowfallCm": 0.9,
+      "visibilityKm": 9.4,
+      "dieselReserveLitres": 56.3,
+      "dieselBurnLitres": 6.1,
+      "windGenerationKwh": 25,
+      "consumptionKwh": 30.7,
+      "batterySocPct": 81,
+      "microgridReserveHours": 92.8,
+      "log": {
+        "title": "Reserve threshold review",
+        "summary": "The week closed with clear weather, falling wind production and a reserve margin below the crew's one hundred hour review threshold.",
+        "work": [
+          "Completed the end-of-week inventory and marked the diesel transfer order.",
+          "Packed the evacuation cache with fresh radio cells and medical modules.",
+          "Archived the ice-core metadata with duplicate checksums."
+        ],
+        "powerNote": "The microgrid remains operable, but the crew must reduce heater load or transfer diesel.",
+        "supplyNote": "Diesel and potable water drive the next reorder decision.",
+        "risk": "High",
+        "nextPlan": "Ration nonessential heat and request a forty litre diesel reserve transfer."
+      }
+    }
+  ]
+}
