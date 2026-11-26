@@ -572,3 +572,25 @@ test('all rendered core pages are substantial HTML documents fragments', () => {
     assert.ok(renderPage({ route: parseRoute(hash), data }).length > 1000);
   }
 });
+
+function rolelessLabelledDivs(html) {
+  return [...html.matchAll(/<div\b[^>]*>/g)]
+    .map((match) => match[0])
+    .filter((tag) => /\baria-label=|\baria-labelledby=/.test(tag))
+    .filter((tag) => !/\brole=/.test(tag));
+}
+
+test('every labelled div in rendered pages carries a group role', () => {
+  for (const hash of ['#/', '#/supplies', '#/log', '#/log/2027-01-30']) {
+    const html = renderPage({ route: parseRoute(hash), data });
+    assert.deepEqual(rolelessLabelledDivs(html), [], `${hash} has an unnamed generic container`);
+  }
+});
+
+test('labelled legend, plan controls and supply summary expose role=group', () => {
+  const overview = renderPage({ route: parseRoute('#/'), data });
+  assert.match(overview, /<div class="chart-legend" role="group" aria-label="Chart legend">/);
+  const supplies = renderPage({ route: parseRoute('#/supplies'), data });
+  assert.match(supplies, /<div class="plan-controls" role="group" aria-label="Rationing and reorder controls for /);
+  assert.match(supplies, /<div class="supply-summary" role="group" aria-label="Supply risk summary">/);
+});

@@ -146,7 +146,7 @@ export function EnergyChart({ days, selectedIndex = 0 } = {}) {
       <line class="chart-baseline" x1="10" y1="${bottom}" x2="710" y2="${bottom}"></line>
       ${bars}
     </svg>
-    <div class="chart-legend" aria-label="Chart legend">
+    <div class="chart-legend" role="group" aria-label="Chart legend">
       <span><i class="wind-swatch"></i>Wind generation</span>
       <span><i class="use-swatch"></i>Consumption</span>
     </div>
@@ -319,7 +319,7 @@ export function SupplyTable({ rows } = {}) {
     <td data-label="Daily use"><strong>${formatNumber(row.adjustedDailyUse, 2)}</strong><span>${escapeHtml(row.unit)} per day</span></td>
     <td data-label="Days remaining"><strong>${formatNumber(row.daysRemaining)}</strong><span>days</span></td>
     <td data-label="Rationing and reorder">
-      <div class="plan-controls" aria-label="Rationing and reorder controls for ${escapeHtml(row.item)}">
+      <div class="plan-controls" role="group" aria-label="Rationing and reorder controls for ${escapeHtml(row.item)}">
         <div class="control-cluster">
           <button type="button" class="plan-button" data-action="ration-dec" data-item-id="${escapeHtml(row.id)}" aria-label="Reduce ${escapeHtml(row.item)} rationing by five percent">-5%</button>
           <output id="ration-${escapeHtml(row.id)}" data-output="ration">${row.plan.rationPct}%</output>
@@ -360,7 +360,7 @@ export function SuppliesPage({ data, supplyPlans = {} } = {}) {
       <h2 id="supplies-title">Supplies</h2>
       <span class="page-count">${rows.length} inventory lines</span>
     </div>
-    <div class="supply-summary" aria-label="Supply risk summary">
+    <div class="supply-summary" role="group" aria-label="Supply risk summary">
       <div><strong>${summary.critical}</strong><span>critical</span></div>
       <div><strong>${summary.watch}</strong><span>watch</span></div>
       <div><strong>${summary.steady}</strong><span>steady</span></div>
