@@ -55,7 +55,7 @@ Run the browser audit directly.
 nice -n 19 node tests/browser-audit.mjs
 ```
 
-The browser audit uses a random local server port and a random Chrome DevTools port, never ports 9333 or 9335. It creates `/private/tmp/l836-chrome`, verifies real pointer clicks and keyboard stepping at `1440x900` and `390x844`, checks console errors, page exceptions, network failures, external requests and horizontal overflow, captures screenshots into `docs/`, then deletes the temporary Chrome profile.
+The browser audit uses a random local server port and a random Chrome DevTools port, never ports 9333 or 9335. It creates `/private/tmp/l875-arctic-station-console-chrome`, verifies real pointer clicks and keyboard stepping at `1440x900` and `390x844`, checks console errors, page exceptions, network failures, external requests and horizontal overflow, captures screenshots into `docs/`, then deletes the temporary Chrome profile.
 
 ## Data model
 
