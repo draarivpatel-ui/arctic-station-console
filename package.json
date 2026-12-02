@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Zero-dependency Arctic field station resilience console for The Arcticathon.",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "nice -n 19 node --test --test-concurrency=1",
     "audit": "nice -n 19 node tests/browser-audit.mjs"

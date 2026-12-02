@@ -1,14 +1,15 @@
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import net from 'node:net';
 import { fileURLToPath } from 'node:url';
+import { ensureBrowser } from './ensure-browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const chromePath = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const chromeProfile = '/private/tmp/l875-arctic-station-console-chrome';
 const docsDir = path.join(root, 'docs');
+let chromeProfile = null;
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -43,8 +44,10 @@ function serve(dir) {
     try {
       const url = decodeURIComponent(new URL(request.url, 'http://127.0.0.1').pathname);
       const relative = url === '/' ? 'index.html' : url.slice(1);
-      const file = path.resolve(dir, relative);
-      if (!file.startsWith(path.resolve(dir)) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+      const rootPath = path.resolve(dir);
+      const file = path.resolve(rootPath, relative);
+      const insideRoot = path.relative(rootPath, file);
+      if (insideRoot === '..' || insideRoot.startsWith(`..${path.sep}`) || path.isAbsolute(insideRoot) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
         response.writeHead(404).end('not found');
         return;
       }
@@ -105,7 +108,7 @@ class CDP {
 }
 
 async function main() {
-  fs.rmSync(chromeProfile, { recursive: true, force: true });
+  chromeProfile = fs.mkdtempSync(path.join(os.tmpdir(), 'arctic-station-console-chrome-'));
   fs.mkdirSync(docsDir, { recursive: true });
   const server = await serve(root);
   const httpPort = server.address().port;
@@ -124,14 +127,25 @@ async function main() {
   };
   let chrome = null;
   let cdp = null;
+  let browserSetup = null;
   let failureCount = null;
   try {
-    chrome = spawn(chromePath, [
-      '--headless=new', '--mute-audio', '--no-first-run', '--no-default-browser-check',
+    browserSetup = await ensureBrowser();
+    report.browser = {
+      executable: browserSetup.executable,
+      downloaded: browserSetup.downloaded
+    };
+    const browserEnv = { ...process.env };
+    if (browserSetup.libraryPath) {
+      browserEnv.LD_LIBRARY_PATH = process.env.LD_LIBRARY_PATH ? `${browserSetup.libraryPath}:${process.env.LD_LIBRARY_PATH}` : browserSetup.libraryPath;
+    }
+    chrome = spawn(browserSetup.executable, [
+      '--headless', '--mute-audio', '--no-first-run', '--no-default-browser-check',
+      ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
       `--user-data-dir=${chromeProfile}`, `--remote-debugging-port=${cdpPort}`,
       '--disable-component-update', '--disable-sync', '--disable-background-networking',
       '--disable-default-apps', '--metrics-recording-only', '--disable-blink-features=AutomationControlled', 'about:blank'
-    ], { stdio: ['ignore', 'ignore', 'ignore'] });
+    ], { stdio: ['ignore', 'ignore', 'ignore'], env: browserEnv });
     chrome.on('error', () => {});
 
     let pageTarget = null;
@@ -355,6 +369,15 @@ async function main() {
       if (new Set(sliderDates).size !== 7 || sliderDates[0] !== '2027-01-24' || sliderDates[6] !== '2027-01-30') {
         fail('time travel slider sequence', sliderDates.join(','));
       }
+      await evaluate(`document.querySelector('#day-slider-input')?.focus()`);
+      await keyPress('ArrowLeft', 'ArrowLeft', 37);
+      const keyboardLeftIndex = await evaluate(`window.__arcticStation?.getState().selectedDayIndex`);
+      await keyPress('ArrowRight', 'ArrowRight', 39);
+      const keyboardRightIndex = await evaluate(`window.__arcticStation?.getState().selectedDayIndex`);
+      view.interactions.sliderKeyboard = { keyboardLeftIndex, keyboardRightIndex };
+      if (keyboardLeftIndex !== 5 || keyboardRightIndex !== 6) {
+        fail('time travel keyboard stepping', JSON.stringify(view.interactions.sliderKeyboard));
+      }
       const sliderDetailDate = await evaluate(`window.__arcticStation?.getState().route.dayDate`);
       view.interactions.sliderDetailDate = sliderDetailDate;
       if (sliderDetailDate !== '2027-01-30') fail('slider synchronized nested route', sliderDetailDate);
@@ -417,6 +440,7 @@ async function main() {
     await sleep(250);
     fs.rmSync(chromeProfile, { recursive: true, force: true });
     report.profileDeleted = !fs.existsSync(chromeProfile);
+    if (browserSetup?.temporaryDir) fs.rmSync(browserSetup.temporaryDir, { recursive: true, force: true });
   }
   if (failureCount !== null) {
     report.cleanupFailures = report.profileDeleted ? [] : ['chrome profile still exists'];
@@ -429,7 +453,7 @@ async function main() {
 }
 
 main().catch((error) => {
-  fs.rmSync(chromeProfile, { recursive: true, force: true });
+  if (chromeProfile) fs.rmSync(chromeProfile, { recursive: true, force: true });
   console.error(error.stack || error);
   process.exit(1);
 });
