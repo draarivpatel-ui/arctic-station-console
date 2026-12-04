@@ -2,6 +2,9 @@
 
 Arctic Station Console is a zero-external-dependency static web app built for The Arcticathon. It presents seven deterministic days of synthetic Arctic field-station telemetry as an operable resilience console for power, weather, supplies and expedition decisions.
 
+**Live demo:** [https://aariv.xyz/arctic-station-console/](https://aariv.xyz/arctic-station-console/)
+**Devpost judge brief:** [DEVPOST_SUBMISSION.md](DEVPOST_SUBMISSION.md)
+
 The demo station is Aurora Icefield Relay on Nordaustlandet, Svalbard. The telemetry is modeled in the style of a Svalbard or Alert winter station, but it is synthetic demonstration data rather than a live feed. That is deliberate. The console can be judged offline, every calculation is reproducible, and the browser still performs a real first-party `fetch('./data/station.json')` request.
 
 ## Run
