@@ -263,6 +263,40 @@ export function summarizeSupplyRows(rows) {
   }, { critical: 0, watch: 0, steady: 0, emptyWithinSevenDays: 0, totalReorderUnits: 0 });
 }
 
+export function buildReserveTransferScenario(data, plans = {}, itemId = 'generator-diesel') {
+  const item = data.supplies.find((entry) => entry.id === itemId);
+  const dayIndex = data.days.length - 1;
+  const day = dayForIndex(data, dayIndex);
+  if (!item || !day) return null;
+  const reorderUnits = sanitizeReorderUnits(item.reorderStep, item);
+  const nextPlans = updateSupplyPlan(data, plans, itemId, { reorderUnits });
+  const baselineReserveHours = microgridReserveHours(day, data.meta);
+  const transferDay = {
+    ...day,
+    dieselReserveLitres: roundTo(day.dieselReserveLitres + reorderUnits, 2)
+  };
+  const transferReserveHours = microgridReserveHours(transferDay, data.meta);
+  const supplyRow = buildSupplyRows(data, nextPlans).find((row) => row.id === itemId);
+  const windChill = windChillC(day.temperatureC, day.windSpeedKph);
+  return {
+    itemId,
+    dayIndex,
+    date: day.date,
+    reorderUnits,
+    windChill,
+    windChillStatus: coldStatus(windChill),
+    batterySocPct: day.batterySocPct,
+    baselineReserveHours,
+    baselineReserveStatus: reserveStatus(baselineReserveHours),
+    transferReserveHours,
+    transferReserveStatus: reserveStatus(transferReserveHours),
+    supplyStock: supplyRow?.effectiveOnHand ?? 0,
+    supplyDaysRemaining: supplyRow?.daysRemaining ?? 0,
+    supplyUnit: item.unit,
+    nextPlans
+  };
+}
+
 export function validateStationData(data) {
   const errors = [];
   if (!data || typeof data !== 'object') return ['data must be an object'];

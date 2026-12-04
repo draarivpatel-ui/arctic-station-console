@@ -91,6 +91,26 @@ export function SensorList({ sensors = [] } = {}) {
   return `<ul class="sensor-list" data-component="SensorList" data-nested-inside="StatusCard">${rows}</ul>`;
 }
 
+export function JudgeDemoPanel() {
+  return `<section class="judge-hero" aria-labelledby="judge-proof-title" data-component="JudgeDemoPanel">
+    <div class="judge-copy">
+      <p class="problem-statement" id="judge-problem-statement">Isolated polar crews can miss the moment when cold, power and supplies become unsafe, so this console computes wind chill, microgrid reserve hours and supply endurance from deterministic telemetry.</p>
+      <button class="button primary judge-demo-button" id="run-judge-demo" type="button" aria-describedby="judge-problem-statement">Run 30s Judge Demo</button>
+    </div>
+    <div class="judge-proof-card" id="judge-demo-proof" aria-live="polite">
+      <h2 id="judge-proof-title">Live proof card</h2>
+      <p class="judge-demo-status" data-demo-status>Ready to compute the final-day reserve transfer scenario.</p>
+      <dl class="judge-metrics">
+        <div><dt>Selected day</dt><dd data-demo-value="date">Pending</dd></div>
+        <div><dt>Wind chill</dt><dd data-demo-value="wind-chill">Pending</dd></div>
+        <div><dt>Reserve now</dt><dd data-demo-value="baseline">Pending</dd></div>
+        <div><dt>With transfer</dt><dd data-demo-value="transfer">Pending</dd></div>
+        <div><dt>Verdict</dt><dd data-demo-value="verdict">Awaiting engine run</dd></div>
+      </dl>
+    </div>
+  </section>`;
+}
+
 export function StatusCard({ title, value, unit = '', tone = 'steady', detail = '', sensors = [] } = {}) {
   return `<article class="status-card ${toneClass(tone)}" data-component="StatusCard" data-accepts-props="true" data-nested-component="SensorList">
     <h3>${escapeHtml(title)}</h3>
@@ -164,6 +184,7 @@ export function Shell({ children, activeRoute = 'overview', data, selectedDayInd
         <h1>${escapeHtml(stationName)}</h1>
         ${Nav({ activeRoute })}
       </div>
+      ${JudgeDemoPanel()}
       <div class="expedition-strip">
         ${DaySlider({ days: data.days, selectedIndex: selectedDayIndex })}
         <dl class="station-facts" aria-label="Station facts">

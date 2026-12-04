@@ -8,6 +8,7 @@ import {
   DAY_COUNT,
   addDays,
   adjustedDailyUse,
+  buildReserveTransferScenario,
   buildSupplyRow,
   buildSupplyRows,
   clampDayIndex,
@@ -41,6 +42,7 @@ import {
 import {
   DaySlider,
   EnergyChart,
+  JudgeDemoPanel,
   LogDayPage,
   LogListPage,
   Nav,
@@ -333,6 +335,28 @@ test('seven-day use projection is exact for food', () => {
   assert.equal(food.afterSevenDays, 23);
 });
 
+test('reserve transfer scenario computes final-day engine metrics from real data', () => {
+  const scenario = buildReserveTransferScenario(data, {});
+  assert.equal(scenario.date, '2027-01-30');
+  assert.equal(scenario.reorderUnits, 40);
+  assert.equal(scenario.windChill, -34.8);
+  assert.equal(scenario.baselineReserveHours, 92.8);
+  assert.equal(scenario.baselineReserveStatus.id, 'critical');
+  assert.equal(scenario.transferReserveHours, 147.2);
+  assert.equal(scenario.transferReserveStatus.id, 'steady');
+  assert.equal(scenario.supplyStock, 158);
+  assert.equal(scenario.supplyDaysRemaining, 18);
+  assert.equal(scenario.nextPlans['generator-diesel'].reorderUnits, 40);
+});
+
+test('reserve transfer scenario is idempotent for repeated judge demo runs', () => {
+  const first = buildReserveTransferScenario(data, {});
+  const second = buildReserveTransferScenario(data, first.nextPlans);
+  assert.equal(second.reorderUnits, 40);
+  assert.equal(second.supplyStock, 158);
+  assert.equal(second.transferReserveHours, 147.2);
+});
+
 test('validator catches duplicate day dates', () => {
   const copy = JSON.parse(JSON.stringify(data));
   copy.days[1].date = copy.days[0].date;
@@ -423,6 +447,15 @@ test('DaySlider renders seven steps and the selected date', () => {
   assert.match(html, /max="6"/);
   assert.match(html, /30 January 2027/);
   assert.equal((html.match(/<span class="day-tick/g) || []).length, 7);
+});
+
+test('JudgeDemoPanel exposes the problem statement button and live proof card', () => {
+  const html = JudgeDemoPanel();
+  assert.match(html, /Isolated polar crews can miss the moment/);
+  assert.match(html, /<button[^>]*id="run-judge-demo"[^>]*type="button"/);
+  assert.match(html, /Run 30s Judge Demo/);
+  assert.match(html, /id="judge-demo-proof" aria-live="polite"/);
+  assert.match(html, /data-demo-value="verdict"/);
 });
 
 test('SensorList renders sensor labels and values', () => {

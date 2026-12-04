@@ -9,6 +9,16 @@ Arctic Station Console turns seven deterministic days of synthetic polar telemet
 - Live Demo URL: https://aariv.xyz/arctic-station-console/
 - Repo URL: https://github.com/draarivpatel-ui/arctic-station-console
 
+## 30-second Judge Demo Script
+
+0:00 to 0:06 - Open the live demo on Overview. Read the problem statement and press the 1-click Run 30s Judge Demo button above the fold.
+
+0:06 to 0:16 - The aria-live proof card uses the real deterministic engine on the final expedition day: wind chill, baseline microgrid reserve, reserve after the diesel transfer scenario and diesel endurance appear without a page reload.
+
+0:16 to 0:24 - Point to Time Travel at 30 January 2027 and the Overview reserve cards. The same scenario also applies the diesel reorder step used by the Supplies simulator.
+
+0:24 to 0:30 - Open Supplies and show Generator diesel stock and days remaining. Return to Overview and press Run self-test for the 10/10 requirement proof if time remains.
+
 ## 60-second Judge Demo Script
 
 0:00 to 0:10 - Open the live demo on Overview. Point to the persistent Nav links for Overview, Supplies and Station Log, the Time Travel slider, and the Synthetic demonstration telemetry label in the station facts.

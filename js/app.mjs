@@ -1,4 +1,5 @@
 import {
+  buildReserveTransferScenario,
   buildSupplyRows,
   clampDayIndex,
   dateForIndex,
@@ -12,6 +13,7 @@ import {
 } from './station-model.mjs';
 import {
   Shell,
+  formatNumber,
   renderPage,
   requirementReport
 } from './components.mjs';
@@ -24,6 +26,7 @@ const state = {
   selectedDayIndex: 0,
   supplyPlans: {},
   report: null,
+  judgeDemo: null,
   fetchedRecordCount: 0,
   ready: false
 };
@@ -122,6 +125,46 @@ function runSelfTest() {
   return clone(state.report);
 }
 
+function setJudgeProofValue(name, value) {
+  const target = document.querySelector(`[data-demo-value="${name}"]`);
+  if (target) target.textContent = value;
+}
+
+function updateJudgeProof(scenario) {
+  const proof = document.querySelector('#judge-demo-proof');
+  if (!proof) return;
+  const transferLabel = `${formatNumber(scenario.reorderUnits, 0)} ${scenario.supplyUnit}`;
+  const status = proof.querySelector('[data-demo-status]');
+  proof.dataset.demoState = 'complete';
+  if (status) status.textContent = `Engine verdict computed for ${formatDateLong(scenario.date)} with the reserve transfer scenario applied.`;
+  setJudgeProofValue('date', formatDateLong(scenario.date));
+  setJudgeProofValue('wind-chill', `${formatNumber(scenario.windChill)} deg C, ${scenario.windChillStatus.label}`);
+  setJudgeProofValue('baseline', `${formatNumber(scenario.baselineReserveHours)} hours, ${scenario.baselineReserveStatus.label}`);
+  setJudgeProofValue('transfer', `${formatNumber(scenario.transferReserveHours)} hours, ${scenario.transferReserveStatus.label}`);
+  setJudgeProofValue('verdict', `${scenario.transferReserveStatus.label}: ${transferLabel} added, diesel endures ${formatNumber(scenario.supplyDaysRemaining)} days.`);
+}
+
+function runJudgeDemo() {
+  const scenario = buildReserveTransferScenario(state.data, state.supplyPlans);
+  if (!scenario) return null;
+  state.selectedDayIndex = scenario.dayIndex;
+  state.supplyPlans = scenario.nextPlans;
+  state.judgeDemo = clone(scenario);
+  if (state.route.name === 'log-day') {
+    const nextHash = hashForDay(scenario.date);
+    if (nextHash !== globalThis.location.hash) {
+      suppressNextRouteFocus = true;
+      globalThis.location.hash = nextHash;
+    } else {
+      renderPageContent();
+    }
+  } else {
+    renderPageContent();
+  }
+  updateJudgeProof(scenario);
+  return clone(scenario);
+}
+
 function handlePlanButton(button) {
   const itemId = button.dataset.itemId;
   const action = button.dataset.action;
@@ -149,6 +192,11 @@ function bindEvents() {
     renderPageContent();
   });
   document.addEventListener('click', (event) => {
+    const judgeDemoButton = event.target.closest('#run-judge-demo');
+    if (judgeDemoButton) {
+      runJudgeDemo();
+      return;
+    }
     const planButton = event.target.closest('[data-action]');
     if (planButton) {
       handlePlanButton(planButton);
@@ -180,7 +228,9 @@ function exposeRuntime() {
     getData: () => clone(state.data),
     getSupplyRows: () => buildSupplyRows(state.data, state.supplyPlans),
     getReport: () => clone(state.report),
+    getJudgeDemo: () => clone(state.judgeDemo),
     runSelfTest,
+    runJudgeDemo,
     navigate: (hash) => {
       globalThis.location.hash = hash;
     }
